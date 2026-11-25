@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: trident-use/controller-scalability.html 
 keywords: trident, controller scalability, concurrency, san, nas, san-nvme, gcnv, ontap-nas-economy, ontap-san-economy, ontap-nas-flexgroup, asa-r2 
-summary: Compreenda a escalabilidade do controlador, o comportamento de concorrência e a maturidade dos recursos. 
+summary: Compreenda a escalabilidade do controlador, o comportamento de concorrência e os drivers compatíveis. 
 ---
 = Escalabilidade do controlador
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: Compreenda a escalabilidade do controlador, o comportamento de concorr�
 [role="lead"]
 Trident aprimora a escalabilidade do controlador por meio do aumento da simultaneidade em vários drivers de armazenamento. Ao habilitar a escalabilidade do controlador, o Trident processa as operações de armazenamento em paralelo, em vez de serializá-las, o que aumenta a taxa de transferência em ambientes Kubernetes com muitas operações simultâneas.
 
-Antes de implementar, determine quais drivers do Trident oferecem suporte à escalabilidade do controlador na disponibilidade geral e quais drivers estão disponíveis como prévia técnica no Trident 26.10. Isso ajuda você a tomar decisões de implementação mais informadas e a gerenciar riscos. A escalabilidade do controlador está desativada por padrão.
+Por padrão, `enableConcurrency` está configurado para `false` e o Trident opera no modo serial.
 
 
 
@@ -35,24 +35,16 @@ Ao habilitar a escalabilidade do controlador, as operações em diferentes volum
 [[default-behavior-serial-mode]]
 == Comportamento padrão (modo serial)
 
-Por padrão, o controlador Trident processa as operações uma de cada vez. Cada solicitação de criação, exclusão, redimensionamento ou snapshot é concluída antes que o Trident inicie a próxima. O modo serial é o padrão compatível para todas as instalações e não requer configuração.
-
-O modo serial é suficiente para a maioria das cargas de trabalho. Habilite a escalabilidade do controlador somente quando o volume de operações criar um acúmulo no processamento serial.
+Por padrão, `enableConcurrency` está definido como `false` e o Trident opera em modo serial para todas as novas instalações e atualizações de versões anteriores do Trident. O modo serial não requer configuração, e todos os backends e drivers funcionam normalmente sem configuração adicional. Não há alterações no comportamento em tempo de execução, a menos que você defina explicitamente `enableConcurrency` como `true`.
 
 
 
 [[controller-scalability-support]]
 == Suporte à escalabilidade do controlador
 
-Trident oferece suporte à escalabilidade em diferentes níveis de maturidade para diferentes drivers de armazenamento.
-
-
-
-[[general-availability]]
-=== Disponibilidade geral
-
 Os seguintes drivers oferecem suporte à escalabilidade em disponibilidade geral no Trident 26.10:
 
+* `asa-r2` (SAN e NVMe)
 * `ontap-san`
 * `ontap-nas`
 * `ontap-nas-economy`
@@ -70,56 +62,40 @@ Os  `google-cloud-netapp-volumes` e  `google-cloud-netapp-volumes-san` drivers s
 ====
 
 
-[[technical-preview]]
-=== Prévia técnica
-
-O seguinte driver oferece suporte à escalabilidade como um recurso de pré-visualização técnica no Trident 26.10:
-
-* `asa-r2` (SAN e NVMe)
-
-
-Este driver possui as seguintes limitações:
-
-* A concorrência do controlador está disponível apenas para avaliação e teste.
-* O comportamento pode mudar de uma versão para outra.
-* NetApp não recomenda o uso em ambientes de produção.
-
-
-
-
 [[how-enableconcurrency-works]]
 == Como enableConcurrency funciona
 
-Quando você define  `enableConcurrency` como  `true`, o Trident aplica processamento simultâneo em todos os backends que o controlador gerencia. A configuração se aplica a todos os backends de uma só vez. Você não pode habilitá-la para backends ou drivers individuais.
+A `enableConcurrency` opção é uma configuração global do tipo "tudo ou nada". Ela não pode ser aplicada a drivers ou backends individuais. Quando você a define como `true`, todos os backends alternam para o modo concorrente simultaneamente.
 
-Cada backend configurado deve usar um driver presente na lista de disponibilidade geral ou na lista de pré-visualização técnica. Se algum backend usar um driver não suportado, Trident não inicia e Trident não adiciona um backend que use um driver não suportado.
+[IMPORTANT]
+====
+Antes de habilitar a escalabilidade do controlador, verifique se todos os backends usam um driver compatível. Se algum backend usar um driver não compatível, o Trident se recusará a iniciar, e todas as operações de armazenamento em todos os backends falharão. O Trident também se recusará a adicionar novos backends que usem drivers não compatíveis enquanto a concorrência estiver habilitada.
 
-Para restaurar a inicialização, remova ou reconfigure qualquer backend que utilize um driver não suportado ou desative a escalabilidade do controlador.
+====
+Para identificar os drivers usados pelos seus backends, execute:
+
+[source, console]
+----
+tridentctl get backends -n trident
+----
+Se o Trident se recusar a iniciar porque um backend usa um driver não compatível, remova ou reconfigure esse backend ou desative a escalabilidade do controlador.
 
 
 
 [[before-you-enable]]
 == Antes de ativar
 
-[IMPORTANT]
-====
-Antes de habilitar a escalabilidade do controlador, confirme que cada backend configurado usa um driver presente na lista de disponibilidade geral ou na lista de prévia técnica. Se algum backend usar um driver não compatível, o Trident não será iniciado após você habilitar o recurso.
+Antes de habilitar a escalabilidade do controlador, identifique o tipo de driver de cada backend na sua instalação do Trident. Execute `tridentctl get backends -n trident`, depois use a tabela abaixo para determinar se o seu ambiente está pronto.
 
-====
-Utilize a tabela a seguir para decidir se deseja habilitar a escalabilidade do controlador.
-
-[cols="1,1"]
+[cols="2,1,1,3"]
 |===
-| Se o seu ambiente | Então 
+| Seu ambiente de backend | É possível habilitar a concorrência? | Pronto para produção? | Orientação 
 
 
-| Utiliza apenas drivers compatíveis e apresenta um acúmulo de operações do controlador | Habilite a escalabilidade do controlador. 
+| Todos os backends usam drivers compatíveis (`asa-r2` SAN e NVMe, `ontap-san`, `ontap-nas`, `ontap-nas-economy`, `ontap-nas-flexgroup`, `ontap-san-economy`, `google-cloud-netapp-volumes`, `azure-netapp-files`, `solidfire-san`) | Sim | Sim | Pode ser ativado com segurança em produção. Todos os drivers compatíveis funcionarão em modo concorrente. 
 
 
-| Utiliza qualquer driver não suportado | Mantenha o modo serial padrão. Não habilite a escalabilidade do controlador. 
-
-
-| Lida com baixo volume de operações sem acúmulo de tarefas | Mantenha o modo serial padrão. 
+| Qualquer backend usa um driver não suportado | Não | Não | O Trident se recusará a iniciar e todas as operações de armazenamento em todos os backends falharão. Remova ou migre os backends não suportados antes de habilitá-lo. 
 |===
 
 
@@ -269,12 +245,11 @@ Quando a escalabilidade do controlador está ativada, o controlador Trident apli
 
 As seguintes considerações aplicam-se à escalabilidade do controlador no Trident 26.10:
 
-* A escalabilidade do controlador suporta apenas os drivers nas listas de disponibilidade geral e de pré-visualização técnica. Para obter detalhes, consulte <<before-you-enable,Antes de ativar>>.
+* A escalabilidade do controlador suporta apenas os drivers listados em <<before-you-enable,Antes de ativar>>.
 * O controlador Trident gerencia a concorrência internamente. Esta versão não oferece limites de concorrência configuráveis pelo usuário.
 * A taxa de transferência geral depende do driver de armazenamento em uso, da capacidade de resposta do backend e do desempenho do servidor da API do Kubernetes.
 * A alta concorrência pode aumentar a carga nos sistemas de storage backend.
 * O comportamento de escalabilidade do controlador não é idêntico em todos os drivers.
-* O driver de pré-visualização técnica pode apresentar desempenho inconsistente sob alta carga e pode mudar de comportamento entre as versões.
 * A depuração de operações simultâneas pode ser mais complexa devido à execução paralela. Métricas e registros podem mostrar a saída de operações intercaladas.
 
 
@@ -283,17 +258,17 @@ As seguintes considerações aplicam-se à escalabilidade do controlador no Trid
 [[recommendations]]
 == Recomendações
 
-Antes de ativar a escalabilidade do controlador, conclua as seguintes etapas:
+Antes de habilitar a escalabilidade do controlador:
 
-. Confirme se cada backend configurado utiliza um driver presente na lista de disponibilidade geral ou de prévia técnica.
-. Teste a alteração em um cluster de não produção antes de aplicá-la em produção.
-. Verifique se a escalabilidade do controlador está ativada após você aplicar a alteração.
+. Execute `tridentctl get backends -n trident` e anote o tipo de driver para cada backend.
+. Confirme se todos os drivers aparecem na lista de drivers compatíveis com a sua versão do Trident.
+. Se algum driver não estiver na lista de drivers suportados, interrompa o processo. Não habilite a simultaneidade até que esses backends sejam removidos ou migrados para um driver suportado.
+. Após habilitar, verifique os logs do controlador com `kubectl logs -n trident deploy/trident-controller | grep -i concurrency`.
+. Monitore o desempenho do backend e do servidor da API do Kubernetes após habilitar.
++
+** Utilize drivers de disponibilidade geral para ambientes de produção que exigem alta escalabilidade.
+** Monitore o desempenho do backend e do controlador quando você opera em grande escala.
+** Não assuma a ordem das operações em scripts de automação.
 
 
-Aplique as seguintes recomendações gerais ao trabalhar com escalabilidade de controladora:
-
-* Utilize drivers de disponibilidade geral para ambientes de produção que exigem alta escalabilidade.
-* Avalie o driver de pré-visualização técnica somente em ambientes não produtivos.
-* Monitore o desempenho do backend e do controlador quando você opera em grande escala.
-* Não assuma a ordem das operações em scripts de automação.
 

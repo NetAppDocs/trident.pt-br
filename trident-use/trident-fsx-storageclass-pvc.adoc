@@ -592,6 +592,9 @@ Você pode controlar o provisionamento padrão usando essas opções na `default
 | `splitOnClone` | Divida um clone de seu pai na criação | `false` 
 
 
+| `cloneSplitDelay` | Segundos de espera antes que o Trident comece a dividir um clone que mantém um snapshot ocupado durante a exclusão de snapshots. O padrão é `86400` segundos (24 horas). No valor padrão ou superior, o Trident aplica backoff exponencial a partir de 5 minutos, com limite de 1 hora, quando o ONTAP retorna um erro "snapshot busy"; as novas tentativas dentro de um intervalo não chamam o ONTAP. Abaixo `86400`, o Trident chama o ONTAP para cada nova tentativa de CSI e não usa backoff. | `86400` 
+
+
 | `encryption` | Ative a criptografia de volume do NetApp (NVE) no novo volume; o padrão é `false`. O NVE deve ser licenciado e habilitado no cluster para usar essa opção. Se NAE estiver ativado no back-end, qualquer volume provisionado no Trident será NAE habilitado. Para obter mais informações, consulte: link:../trident-reco/security-reco.html["Como o Trident funciona com NVE e NAE"]. | `false` 
 
 

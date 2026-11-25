@@ -257,7 +257,12 @@ WARNING: Não remova a afinidade padrão do arquivo values.yaml. Quando você qu
 
 
 | `enableConcurrency`  a| 
-Permite operações simultâneas do controlador do Trident para melhorar o desempenho. Para obter mais informações sobre os drivers compatíveis, consulte o link: https://docs.netapp.com/us-en/trident/trident-use/controller-scalability.html#controller-scalability[Controller Scalability documentation].
+Permite operações simultâneas do controlador do Trident para melhorar o desempenho.
+
+
+WARNING: Você deve habilitar explicitamente essa opção durante a instalação do Trident ou ao atualizar uma implantação existente.
+
+Para obter mais informações sobre os drivers compatíveis, consulte o link: https://docs.netapp.com/us-en/trident/trident-use/controller-scalability.html#controller-scalability[Controller Scalability documentation].
 | falso 
 
 

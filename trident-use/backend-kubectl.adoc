@@ -144,7 +144,9 @@ Senha para se conectar ao cluster/SVM. Usado para autenticação baseada em cred
 | ONTAP  a| 
 ClientPrivateKey
  a| 
-Valor codificado em base64 da chave privada do cliente. Usado para autenticação baseada em certificado
+Valor codificado em Base64 da chave privada do cliente. Usado para autenticação baseada em certificado.
+
+Ao usar a autenticação baseada em certificado, inclua também o `clientCertificate` parâmetro na `TridentBackendConfig` spec, além de referenciar este Secret por meio de `spec.credentials`. Se estiver usando uma CA confiável, inclua `trustedCACertificate` também na spec do backend. Veja link:ontap-san-prep.html#enable-certificate-based-authentication["Habilitar autenticação baseada em certificado"] para mais detalhes.
 
 
 
