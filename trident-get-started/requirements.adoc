@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: trident-get-started/requirements.html 
-keywords: trident requirements, supported front ends, supported backends, kubernetes cluster, cluster requirements, version requirements, supported versions, host configuration, host os, system configuration, host operating system, fsx, ports, csi, images, orchestrators, storage systems, feature, kubernetes 
+keywords: trident requirements, supported front ends, supported backends, kubernetes cluster, cluster requirements, version requirements, supported versions, host configuration, host os, system configuration, host operating system, fsx, ports, csi, images, orchestrators, storage systems, element software, solidfire, feature, kubernetes 
 summary: Antes de instalar o Trident, você deve rever estes requisitos gerais do sistema. Backends específicos podem ter requisitos adicionais. 
 ---
 = Requisitos da Trident
@@ -81,7 +81,7 @@ Para usar o Trident, você precisa de um ou mais dos seguintes backends suportad
 * Google Cloud NetApp volumes
 * NetApp All SAN Array (ASA)
 * Sistemas FAS, AFF ou ASA r2 locais (iSCSI, NVMe/TCP e FC) executando versões do ONTAP com suporte total ou limitado da NetApp . Ver link:https://mysupport.netapp.com/site/info/version-support["Suporte à versão de software"].
-* Software NetApp HCI/Element 11 ou superior
+* O software Element 11 ou superior, incluindo SolidFire (com suporte até outubro de 2028)
 
 
 
@@ -288,8 +288,8 @@ A lista de imagens do Trident 26.10 abaixo inclui as imagens para o Kubernetes 1
 
 
 
-[[container-images-required-for-trident-26-10-1]]
-=== Imagens de contêiner necessárias para o Trident 26.10.1
+[[container-images-required-for-trident-26-10-2]]
+=== Imagens de contêiner necessárias para o Trident 26.10.2
 
 [cols="2"]
 |===
@@ -297,9 +297,9 @@ A lista de imagens do Trident 26.10 abaixo inclui as imagens para o Kubernetes 1
 
 
 | v1.37.0  a| 
-* docker.io/netapp/trident:26.10.1
+* docker.io/netapp/trident:26.10.2
 * docker.io/netapp/trident-autosupport:26.10
-* docker.io/netapp/trident-operator:26.10.1 (opcional)
+* docker.io/netapp/trident-operator:26.10.2 (opcional)
 * registry.k8s.io/sig-storage/csi-attacher:v4.11.0
 * registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.17.0
 * registry.k8s.io/sig-storage/csi-provisioner:v6.3.0

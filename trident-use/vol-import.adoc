@@ -445,7 +445,7 @@ trident_lun_pool_xyz_randomstring/lun0
 [[element]]
 === Elemento
 
-O Trident suporta o software NetApp Element e a importação de volume NetApp HCI usando o `solidfire-san` driver.
+Trident suporta a importação de volumes do software Element usando o `solidfire-san` driver.
 
 
 NOTE: O driver Element suporta nomes de volume duplicados. No entanto, o Trident retorna um erro se houver nomes de volume duplicados. Como solução alternativa, clone o volume, forneça um nome de volume exclusivo e importe o volume clonado.

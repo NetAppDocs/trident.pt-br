@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: trident-reco/integrate-trident.html 
-keywords: kubernetes, clusters, nodes, components, master, compute, fsx, flexgroup, flexvolume, solidfire, hci, virtual pool 
+keywords: kubernetes, clusters, nodes, components, master, compute, fsx, flexgroup, flexvolume, solidfire, virtual pool 
 summary: Em geral, um cluster do Kubernetes consiste em dois tipos de nós, cada um responsável por diferentes aspectos da funcionalidade. 
 ---
 = Integre o Trident com o Kubernetes
@@ -94,10 +94,10 @@ O Amazon FSX for NetApp ONTAP permite que você aproveite os recursos, o desempe
 
 
 
-[[netapp-hcisolidfire-backend-drivers]]
-=== Drivers de back-end NetApp HCI/SolidFire
+[[element-software-backend-drivers]]
+=== Drivers de back-end do software Element
 
-O `solidfire-san` driver usado com as plataformas NetApp HCI/SolidFire ajuda o administrador a configurar um back-end Element para Trident com base nos limites de QoS. Se você quiser projetar seu back-end para definir os limites de QoS específicos nos volumes provisionados pelo Trident, use o `type` parâmetro no arquivo de back-end. O administrador também pode restringir o tamanho do volume que pode ser criado no armazenamento usando o `limitVolumeSize` parâmetro. Atualmente, recursos de armazenamento de elementos, como redimensionamento de volume e replicação de volume, não são suportados pelo `solidfire-san` driver. Essas operações devem ser feitas manualmente por meio da IU da Web do Element Software.
+O `solidfire-san` driver ajuda o administrador a configurar um backend do Element para o Trident com base em limites de QoS. Se você quiser projetar seu backend para definir limites específicos de QoS nos volumes provisionados pelo Trident, use o `type` parâmetro no arquivo de backend. O administrador também pode restringir o tamanho do volume que pode ser criado no storage usando o `limitVolumeSize` parâmetro. No momento, os recursos de storage do Element, como redimensionamento de volume e replicação de volume, não têm suporte por meio do `solidfire-san` driver. Essas operações devem ser feitas manualmente pela interface web do Element Software.
 
 [cols="20,10,10,10,10,10,10,10"]
 |===
@@ -183,7 +183,7 @@ Os pools virtuais permitem que um administrador crie um nível de abstração so
 [[virtual-pool-design]]
 == Design de pool virtual
 
-Ao criar um backend, geralmente é possível especificar um conjunto de parâmetros. Era impossível para o administrador criar outro backend com as mesmas credenciais de armazenamento e um conjunto diferente de parâmetros. Com a introdução de pools virtuais, esse problema foi amenizado. Um pool virtual é uma abstração de nível introduzida entre o backend e a Classe de Armazenamento do Kubernetes para que o administrador possa definir parâmetros junto com rótulos que podem ser referenciados por meio das Classes de Armazenamento do Kubernetes como um seletor, de forma independente do backend. Pools virtuais podem ser definidos para todos os backends NetApp suportados com o Trident. Essa lista inclui SolidFire/ NetApp HCI, ONTAP, bem como Azure NetApp Files.
+Ao criar um backend, geralmente você pode especificar um conjunto de parâmetros. Era impossível para o administrador criar outro backend com as mesmas credenciais de storage e com um conjunto diferente de parâmetros. Com a introdução dos pools virtuais, esse problema foi atenuado. Um pool virtual é uma abstração de nível introduzida entre o backend e a Storage Class do Kubernetes, para que o administrador possa definir parâmetros junto com rótulos que podem ser referenciados por meio de Storage Classes do Kubernetes como um seletor, de forma independente do backend. Os pools virtuais podem ser definidos para todos os backends NetApp compatíveis com o Trident. Essa lista inclui SolidFire, o ONTAP, bem como o Azure NetApp Files.
 
 
 NOTE: Ao definir pools virtuais, é recomendável não tentar reorganizar a ordem dos pools virtuais existentes em uma definição de back-end. Também é aconselhável não editar/modificar atributos para um pool virtual existente e definir um novo pool virtual.
@@ -277,7 +277,7 @@ Se um volume for copiado para outro local, o recurso de importação de volume p
 [[expand-volumes]]
 === Expanda volumes
 
-O Trident suporta o redimensionamento de PVs NFS, iSCSI e FC. Isso permite que os usuários redimensionem seus volumes diretamente através da camada Kubernetes. A expansão de volume é possível para todas as principais plataformas de armazenamento NetApp , incluindo ONTAP e back-ends SolidFire/ NetApp HCI . Para permitir uma possível expansão posterior, defina `allowVolumeExpansion` para `true` na sua StorageClass associada ao volume. Sempre que o Volume Persistente precisar ser redimensionado, edite o `spec.resources.requests.storage` anotação na Solicitação de Volume Persistente referente ao tamanho de volume necessário. O Trident se encarregará automaticamente de redimensionar o volume no cluster de armazenamento.
+O Trident oferece suporte ao redimensionamento de PVs NFS, iSCSI e FC. Isso permite que você redimensione seus volumes diretamente pela camada Kubernetes. A expansão de volume é possível em todas as principais plataformas de storage da NetApp, incluindo backends ONTAP e SolidFire. Para permitir uma possível expansão posterior, defina `allowVolumeExpansion` como `true` na sua StorageClass associada ao volume. Sempre que o Persistent Volume precisar ser redimensionado, edite a anotação `spec.resources.requests.storage` no Persistent Volume Claim para o tamanho de volume necessário. O Trident cuidará automaticamente do redimensionamento do volume no cluster de storage.
 
 
 
@@ -286,7 +286,7 @@ O Trident suporta o redimensionamento de PVs NFS, iSCSI e FC. Isso permite que o
 
 A importação de volumes permite importar um volume de armazenamento existente para um ambiente Kubernetes. Isso é atualmente suportado pelo `ontap-nas` , `ontap-nas-flexgroup` , `solidfire-san` , e `azure-netapp-files` motoristas. Essa funcionalidade é útil ao migrar um aplicativo existente para o Kubernetes ou em cenários de recuperação de desastres.
 
-Ao usar o ONTAP e `solidfire-san` os drivers, use o comando `tridentctl import volume <backend-name> <volume-name> -f /path/pvc.yaml` para importar um volume existente para o Kubernetes para ser gerenciado pelo Trident. O arquivo de PVC YAML ou JSON usado no comando volume de importação aponta para uma classe de storage que identifica o Trident como o provisionador. Ao usar um back-end NetApp HCI/SolidFire, certifique-se de que os nomes de volume sejam exclusivos. Se os nomes de volume forem duplicados, clone o volume para um nome exclusivo para que o recurso de importação de volume possa distinguir entre eles.
+Ao usar os drivers do ONTAP e `solidfire-san`, use o comando `tridentctl import volume <backend-name> <volume-name> -f /path/pvc.yaml` para importar um volume existente para o Kubernetes e fazer com que ele seja gerenciado pelo o Trident. O arquivo PVC YAML ou JSON usado no comando de importação de volume aponta para uma classe de armazenamento que identifica o Trident como o provisionador. Ao usar um backend SolidFire, certifique-se de que os nomes dos volumes sejam únicos. Se os nomes dos volumes estiverem duplicados, clone o volume para um nome exclusivo para que o recurso de importação de volume possa distingui-los.
 
 Se o `azure-netapp-files` O driver está sendo usado, use o comando `tridentctl import volume <backend-name> <volume path> -f /path/pvc.yaml` Importar o volume para o Kubernetes para ser gerenciado pelo Trident. Isso garante uma referência de volume única.
 
