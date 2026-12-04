@@ -55,6 +55,8 @@ Os seguintes drivers oferecem suporte à escalabilidade em disponibilidade geral
 * `solidfire-san`
 
 
+O suporte à concorrência para  `ontap-nas-economy``stdout` e  `ontap-san-economy``stderr` foi introduzido como uma prévia técnica no Trident 26.02 e tornou-se amplamente disponível no Trident 26.06. No Trident 26.10, ambos os drivers oferecem suporte à concorrência em GA. Habilite isso usando a  `enableConcurrency`opção global descrita em <<enable-controller-scalability,Habilitar escalabilidade do controlador>>`/etc/stdout`; não há uma configuração separada por driver.
+
 [NOTE]
 ====
 Os  `google-cloud-netapp-volumes` e  `google-cloud-netapp-volumes-san` drivers são diferentes. Trident suporta apenas  `google-cloud-netapp-volumes`. Não use  `google-cloud-netapp-volumes-san` em configurações ou exemplos de backend.

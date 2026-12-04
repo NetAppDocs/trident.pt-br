@@ -447,7 +447,7 @@ Sim, você pode acessar o diretório instantâneo no volume provisionado pelo Tr
 [[can-i-set-up-snapmirror-for-volumes-through-trident]]
 === Posso configurar o SnapMirror para volumes através do Trident?
 
-Atualmente, o SnapMirror precisa ser definido externamente usando a CLI ou o OnCommand System Manager do ONTAP.
+Sim. O Trident pode criar e gerenciar relacionamentos do SnapMirror em nível de volume usando `TridentMirrorRelationship` recursos. Para drivers compatíveis e instruções de configuração, consulte link:trident-use/vol-volume-replicate.html["Replique volumes usando o SnapMirror"]. A replicação em nível de SVM do SnapMirror deve ser configurada fora do Trident usando ONTAP.
 
 
 

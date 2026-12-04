@@ -101,11 +101,21 @@ ROX e RWX não estão disponíveis no modo de volume do sistema de arquivos.
 `xfs` `ext3`, , `ext4`
 
 |===
+
+
+[[choosing-between-ontap-san-and-ontap-san-economy]]
+== Escolhendo entre `ontap-san` e `ontap-san-economy`
+
+O `ontap-san` driver cria um FlexVol volume dedicado e uma LUN para cada PVC. O `ontap-san-economy` driver, em vez disso, cria cada PVC como uma LUN dentro de um pool compartilhado de volumes FlexVol. A `lunsPerFlexvol` opção de backend controla o número máximo de LUNs que o Trident coloca em cada FlexVol; o padrão é 100 e pode ser configurado de 50 a 200.
+
+Como vários PVCs compartilham cada FlexVol com `ontap-san-economy`, este driver pode oferecer suporte a mais PVCs do que um ambiente que cria um volume do ONTAP por PVC. Isto é o que "contagem de uso de volume persistente maior do que os limites de volume do ONTAP com suporte" significa: o número de PVCs solicitados excederia o limite do ONTAP para volumes FlexVol, não que a capacidade de storage ou o próprio limite do ONTAP aumente. Os pools econômicos ainda usam volumes FlexVol e LUNs, e estão sujeitos aos respectivos limites do ONTAP.
+
+Escolha  `ontap-san-economy` quando o número esperado de PVCs tornar impraticável ter um FlexVol dedicado por PVC e o iSCSI atender aos seus requisitos. Use  `ontap-san` quando você precisar de FC ou NVMe/TCP, ou quando precisar que cada PVC tenha um FlexVol dedicado. Como as configurações e operações no nível do FlexVol se aplicam a todos os LUNs em um FlexVol compartilhado, revise as diferenças e limitações de recursos em link:../trident-reco/integrate-trident.html["Integração do Trident com o Kubernetes"] antes de escolher o driver econômico.
+
 [WARNING]
 ====
-* Use `ontap-san-economy` somente se a contagem de uso de volume persistente for esperada ser maior que link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["Limites de volume ONTAP suportados"^].
-* Use `ontap-nas-economy` somente se a contagem de uso de volume persistente for esperada para ser maior do que link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["Limites de volume ONTAP suportados"^] e o `ontap-san-economy` driver não puder ser usado.
-* Não use o uso `ontap-nas-economy` se você antecipar a necessidade de proteção de dados, recuperação de desastres ou mobilidade.
+* Use `ontap-san-economy` somente quando a contagem de PVCs exceder os limites de volume suportados do ONTAP e o iSCSI atender aos seus requisitos. Consulte a explicação acima e o link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["Limites de volume ONTAP suportados"^].
+* Não use `ontap-nas-economy` se você prevê a necessidade de proteção de dados, recuperação de desastres ou mobilidade.
 * O dimensionamento automático de volume do ONTAP é compatível com `ontap-san` e `ontap-san-economy`. Não é compatível com os drivers NAS do ONTAP. Para obter detalhes e limitações, consulte link:ontap-autosize.html["Configurar o dimensionamento automático de volume do ONTAP"].
 
 

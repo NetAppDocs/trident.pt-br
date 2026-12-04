@@ -66,7 +66,7 @@ NOTE: Se você estiver usando credenciais "vsadmin", `managementLIF` deve ser a 
 | `chapInitiatorSecret` | Segredo do iniciador CHAP. Necessário se `useCHAP=true` | "" 
 
 
-| `labels` | Conjunto de rótulos arbitrários formatados em JSON para aplicar em volumes | "" 
+| `labels` | Conjunto de rótulos arbitrários formatados em JSON para aplicar a volumes no sistema de storage ONTAP. Esses são rótulos de volume de storage, não rótulos do Kubernetes no PersistentVolume (PV). | "" 
 
 
 | `chapTargetInitiatorSecret` | Segredo do iniciador de destino CHAP. Necessário se `useCHAP=true` | "" 
@@ -107,17 +107,17 @@ NOTE: Quando o agregado é atualizado no SVM, ele é atualizado automaticamente 
 
 *Não especifique para sistemas ASA r2*.
 
-*Não especifique quando  `useBalancedPlacement` estiver definido como  `true`.*
+*Não especifique quando  `useBalancedPlacement` estiver definido como  `"true"`.*
  a| 
 ""
 
 
 
 | `useBalancedPlacement`  a| 
-Delegar a seleção de aggregate para novos volumes ao ONTAP [Booleano]. Requer ONTAP 9.19.1 ou posterior e  `useREST` definido como  `true`. Não pode ser combinado com  `aggregate`.
+Delegue a seleção de agregados para novos volumes ao ONTAP. Defina como a string `"true"` para habilitar. Requer o ONTAP 9.19.1 ou posterior e  `useREST` definido como  `true`. Não pode ser combinado com  `aggregate`.
 
 Consulte link:ontap-balanced-placement.html["Utilize o posicionamento balanceado com os backends ONTAP"] para obter requisitos e exemplos.
-| `false` 
+| `"false"` 
 
 
 | `limitAggregateUsage` | Falha no provisionamento se o uso estiver acima dessa porcentagem. Se você estiver usando um back-end do Amazon FSX for NetApp ONTAP, não  `limitAggregateUsage`especifique . O fornecido `fsxadmin` e `vsadmin` não contém as permissões necessárias para recuperar o uso agregado e limitá-lo usando o Trident. *Não especifique para sistemas ASA r2*. | "" (não aplicado por padrão) 
@@ -431,7 +431,7 @@ managementLIF: 10.0.0.1
 svm: svm_iscsi
 username: vsadmin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 ====
 .Exemplo de NVMe/TCP
