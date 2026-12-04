@@ -21,6 +21,7 @@ Você pode usar o Trident Protect para restaurar seu aplicativo a partir de um s
 * Quando você restaura um aplicativo, todos os ganchos de execução configurados para o aplicativo são restaurados com o aplicativo. Se um gancho de execução pós-restauração estiver presente, ele será executado automaticamente como parte da operação de restauração.
 * A restauração de um backup para um namespace diferente ou para o namespace original é suportada para volumes qtree. No entanto, a restauração de um snapshot para um namespace diferente ou para o namespace original não é suportada para volumes qtree.
 * Você pode usar configurações avançadas para personalizar as operações de restauração. Para saber mais, consulte link:../trident-protect/trident-protect-restore-settings.html["Utilize as configurações avançadas de restauração do Trident Protect."].
+* Você pode usar anotações em recursos personalizados de restauração para controlar a exclusão de recursos e quais anotações ou rótulos de namespace serão restaurados. Para obter detalhes e recursos personalizados compatíveis, consulte link:../trident-protect/trident-protect-restore-settings.html#supported-annotations["Anotações suportadas"].
 * Para restaurar máquinas virtuais (VMs) específicas do KubeVirt a partir de um arquivo sem restaurar todos os recursos do namespace, use o campo  `includedVirtualMachines` em um CR de restauração. Para CRs compatíveis, referência de campos e exemplos de YAML, consulte link:trident-protect-kubevirt-vms.html["Proteja máquinas virtuais KubeVirt com Trident Protect"].
 
 

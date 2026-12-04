@@ -111,7 +111,7 @@ Há uma vibrante comunidade pública de usuários de contentores (incluindo dese
 [[netapp-technical-support]]
 == Suporte técnico da NetApp
 
-Para obter ajuda com o Trident, crie um pacote de suporte usando `tridentctl logs -a -n trident` e envie-o para `NetApp Support <Getting Help>`o .
+Para obter ajuda com Trident, crie um pacote de suporte executando  `tridentctl logs -a -n trident`. Ao abrir um chamado de suporte, anexe o pacote ou forneça-o ao seu representante de suporte da NetApp. Para abrir um chamado, entre em contato com link:https://www.netapp.com/company/contact-us/support/["Suporte à NetApp"^].
 
 
 

@@ -19,7 +19,7 @@ O Trident oferece aos usuários do Kubernetes a capacidade de expandir seus volu
 [[expand-an-iscsi-volume]]
 == Expanda um volume iSCSI
 
-É possível expandir um iSCSI Persistent volume (PV) usando o provisionador de CSI.
+Você pode expandir um iSCSI PersistentVolumeClaim (PVC) aumentando o tamanho de armazenamento solicitado. O Kubernetes e o provisionador CSI expandem então o volume persistente (PV) vinculado e seu armazenamento subjacente.
 
 
 NOTE: A expansão de volume iSCSI é suportada pelos `ontap-san` `ontap-san-economy` drivers , , `solidfire-san` e requer o Kubernetes 1,16 e posterior.
@@ -90,7 +90,7 @@ pvc-8a814d62-bd58-4253-b0d1-82f2885db671   1Gi        RWO            Delete     
 [[step-3-define-a-pod-that-attaches-the-pvc]]
 === Passo 3: Defina um pod que prende o PVC
 
-Fixe o PV a um pod para que ele seja redimensionado. Existem dois cenários ao redimensionar um iSCSI PV:
+Conecte o PVC a um pod. Existem dois cenários ao expandir um volume iSCSI:
 
 * Se o PV estiver conetado a um pod, o Trident expande o volume no back-end de armazenamento, refaz o dispositivo e redimensiona o sistema de arquivos.
 * Ao tentar redimensionar um PV não anexado, o Trident expande o volume no back-end de armazenamento. Depois que o PVC é ligado a um pod, o Trident refaz o dispositivo e redimensiona o sistema de arquivos. Em seguida, o Kubernetes atualiza o tamanho do PVC após a operação de expansão ter sido concluída com sucesso.
@@ -122,10 +122,10 @@ Mounted By:    ubuntu-pod
 ----
 
 
-[[step-4-expand-the-pv]]
-=== Passo 4: Expanda o PV
+[[step-4-expand-the-pvc]]
+=== Etapa 4: expandir o PVC
 
-Para redimensionar o PV que foi criado de 1Gi a 2Gi, edite a definição de PVC e atualize o `spec.resources.requests.storage` para 2Gi.
+Para expandir o PVC de 1Gi para 2Gi, edite o PVC e atualize `spec.resources.requests.storage` para `2Gi`.
 
 [listing]
 ----
@@ -187,7 +187,7 @@ tridentctl get volumes -n trident
 [[expand-an-fc-volume]]
 == Expandir um volume FC
 
-É possível expandir um volume persistente (PV) FC com o provisionador de CSI.
+Você pode expandir um FC PersistentVolumeClaim (PVC) aumentando o tamanho de armazenamento solicitado. O Kubernetes e o provisionador CSI expandem então o Persistent Volume (PV) vinculado e o armazenamento subjacente.
 
 
 NOTE: A expansão de volume de FC é compatível com `ontap-san` o driver e requer o Kubernetes 1,16 e posterior.
@@ -258,7 +258,7 @@ pvc-8a814d62-bd58-4253-b0d1-82f2885db671   1Gi        RWO            Delete     
 [[step-3-define-a-pod-that-attaches-the-pvc]]
 === Passo 3: Defina um pod que prende o PVC
 
-Fixe o PV a um pod para que ele seja redimensionado. Há dois cenários ao redimensionar um FC PV:
+Anexe o PVC a um pod. Há dois cenários ao expandir um volume FC:
 
 * Se o PV estiver conetado a um pod, o Trident expande o volume no back-end de armazenamento, refaz o dispositivo e redimensiona o sistema de arquivos.
 * Ao tentar redimensionar um PV não anexado, o Trident expande o volume no back-end de armazenamento. Depois que o PVC é ligado a um pod, o Trident refaz o dispositivo e redimensiona o sistema de arquivos. Em seguida, o Kubernetes atualiza o tamanho do PVC após a operação de expansão ter sido concluída com sucesso.
@@ -290,10 +290,10 @@ Mounted By:    ubuntu-pod
 ----
 
 
-[[step-4-expand-the-pv]]
-=== Passo 4: Expanda o PV
+[[step-4-expand-the-pvc]]
+=== Etapa 4: expandir o PVC
 
-Para redimensionar o PV que foi criado de 1Gi a 2Gi, edite a definição de PVC e atualize o `spec.resources.requests.storage` para 2Gi.
+Para expandir o PVC de 1Gi para 2Gi, edite o PVC e atualize `spec.resources.requests.storage` para `2Gi`.
 
 [listing]
 ----
@@ -362,7 +362,7 @@ O Trident suporta a expansão de volume para PVs NFS provisionados em `ontap-nas
 [[step-1-configure-the-storageclass-to-support-volume-expansion]]
 === Etapa 1: Configure o StorageClass para dar suporte à expansão de volume
 
-Para redimensionar um PV NFS, o administrador primeiro precisa configurar a classe de armazenamento para permitir a expansão de volume definindo o `allowVolumeExpansion` campo para `true`:
+Para expandir um PVC NFS, o administrador primeiro precisa configurar a classe de armazenamento para permitir a expansão de volume definindo o `allowVolumeExpansion` campo como `true`:
 
 [listing]
 ----
@@ -418,10 +418,10 @@ pvc-08f3d561-b199-11e9-8d9f-5254004dfdb7   20Mi       RWO            Delete     
 ----
 
 
-[[step-3-expand-the-pv]]
-=== Passo 3: Expanda o PV
+[[step-3-expand-the-pvc]]
+=== Etapa 3: expandir o PVC
 
-Para redimensionar o PV de 20 MiB recém-criado para 1 GiB, edite o PVC e defina  `spec.resources.requests.storage` para 1 GiB:
+Para expandir o PVC recém-criado de 20 MiB para 1 GiB, edite o PVC e defina `spec.resources.requests.storage` como `1Gi`:
 
 [listing]
 ----

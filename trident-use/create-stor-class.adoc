@@ -19,7 +19,11 @@ Configure um objeto Kubernetes StorageClass e crie a classe de storage para inst
 [[configure-a-kubernetes-storageclass-object]]
 == Configurar um objeto Kubernetes StorageClass
 
-O https://kubernetes.io/docs/concepts/storage/storage-classes/["Objeto Kubernetes StorageClass"^] identifica o Trident como o provisionador usado para essa classe e instrui o Trident a provisionar um volume. Por exemplo:
+O https://kubernetes.io/docs/concepts/storage/storage-classes/["Objeto Kubernetes StorageClass"^]documento identifica o Trident como o provisionador e especifica como o Trident deve provisionar volumes.
+
+O  `media`parâmetro é opcional, inclusive para drivers NAS. Quando especificado, ele filtra os pools de armazenamento para aqueles que anunciam o tipo de mídia solicitado (`hdd`, `hybrid`, ou `ssd`). Um pool também deve atender aos demais requisitos de StorageClass. Se nenhum pool atender a todos os requisitos, Trident não poderá provisionar o volume. Omita `media` a menos que você precise filtrar pools por tipo de mídia.
+
+O exemplo a seguir não especifica `media`:
 
 [source, yaml]
 ----
@@ -33,7 +37,6 @@ mountOptions:
   - nolock
 parameters:
   backendType: "ontap-nas"
-  media: "ssd"
 allowVolumeExpansion: true
 volumeBindingMode: Immediate
 ----

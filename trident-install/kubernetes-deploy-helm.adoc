@@ -54,7 +54,7 @@ Além do link:kubernetes-deploy.html#before-you-begin["pré-requisitos de implan
 ----
 helm repo add netapp-trident https://netapp.github.io/trident-helm-chart
 ----
-. Utilize  `helm install` e especifique um nome para sua implantação, como no exemplo a seguir, onde  `100.2610.0` é a versão do Trident que você está instalando.
+. Use `helm install` e especifique um nome para sua implantação. O exemplo a seguir usa a versão do Helm chart `100.2610.0` para o Trident 26.10.
 +
 [listing]
 ----
@@ -89,7 +89,7 @@ Especifique um arquivo YAML com substituições. Isso pode ser especificado vár
 Especifique substituições na linha de comando.
 
 |===
-Por exemplo, para alterar o valor padrão de  `debug`, execute o seguinte comando onde  `100.2610.0` é a versão do Trident que você está instalando:
+Por exemplo, para alterar o valor padrão de `debug`, execute o seguinte comando usando a versão do gráfico Helm `100.2610.0` para o Trident 26.10:
 
 [listing]
 ----

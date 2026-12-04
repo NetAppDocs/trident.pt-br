@@ -103,6 +103,9 @@ A tabela a seguir ilustra o estado do namespace de destino de exemplo após a op
 
 |===
 
+NOTE: Você pode usar anotações em `AppMirrorRelationship` para controlar as exclusões de ResourceDelete e os metadados do namespace restaurados durante as operações de replicação. Para obter detalhes, consulte link:trident-protect-restore-settings.html#supported-annotations["Anotações suportadas"].
+
+
 NOTE: Você pode configurar o Trident Protect para congelar e descongelar sistemas de arquivos durante operações de proteção de dados. link:trident-protect-requirements.html#protecting-data-with-kubevirt-vms["Saiba mais sobre como configurar o congelamento do sistema de arquivos com o Trident Protect."].
 
 

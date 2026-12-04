@@ -171,7 +171,7 @@ Esses parâmetros determinam quais pools de storage gerenciado pelo Trident deve
 | Atributo | Tipo | Valores | Oferta | Pedido | Suportado por 
 
 
-| 1 | cadeia de carateres | hdd, híbrido, ssd | Pool contém Mídia desse tipo; híbrido significa ambos | Tipo de material especificado | ONTAP-nas, ONTAP-nas-economy, ONTAP-nas-FlexGroup, ONTAP-san, SolidFire-san 
+| 1 | cadeia de carateres | hdd, híbrido, ssd | O pool anuncia este tipo de mídia; `hybrid` indica tanto HDD quanto SSD | Tipo de mídia opcional usado para filtrar os pools qualificados | ONTAP-nas, ONTAP-nas-economy, ONTAP-nas-FlexGroup, ONTAP-san, SolidFire-san 
 
 
 | ProvisioningType | cadeia de carateres | fino, grosso | O pool é compatível com esse método de provisionamento | Método de provisionamento especificado | thick: all ONTAP; thin: all ONTAP & SolidFire-san 
@@ -196,6 +196,8 @@ ontap-nas, ontap-nas-economy, ontap-nas-flexgroup, ontap-san, solidfire-san, azu
 1: Não suportado pelos sistemas ONTAP Select
 
 Na maioria dos casos, os valores solicitados influenciam diretamente o provisionamento; por exemplo, a solicitação de provisionamento espesso resulta em um volume provisionado rapidamente. No entanto, um pool de storage de elemento usa o mínimo e o máximo de IOPS oferecidos para definir valores de QoS, em vez do valor solicitado. Nesse caso, o valor solicitado é usado apenas para selecionar o pool de armazenamento.
+
+O `media` atributo é opcional, inclusive para drivers NAS. Quando especificado, ele filtra os pools por tipo de mídia, além dos outros atributos solicitados. Se nenhum pool corresponder a todos os atributos solicitados, Trident não poderá provisionar o volume. Omita `media` a menos que você precise filtrar os pools por tipo de mídia.
 
 O ideal é usar `attributes` sozinho para modelar as qualidades do storage de que você precisa para atender às necessidades de uma classe específica. O Trident deteta e seleciona automaticamente pools de armazenamento que correspondem a _all_ do `attributes` que você especificar.
 
