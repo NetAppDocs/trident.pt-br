@@ -193,7 +193,7 @@ NOTE: Ao definir pools virtuais, é recomendável não tentar reorganizar a orde
 [[emulating-different-service-levelsqos]]
 === Emulando diferentes níveis de serviço/QoS
 
-É possível projetar pools virtuais para emular classes de serviço. Usando a implementação do pool virtual para o Cloud volume Service for Azure NetApp Files, vamos examinar como podemos configurar diferentes classes de serviço. Configure o back-end do Azure NetApp Files com vários rótulos, representando diferentes níveis de desempenho. Defina `servicelevel` Aspect para o nível de desempenho apropriado e adicione outros aspetos necessários em cada rótulo. Agora crie diferentes classes de armazenamento do Kubernetes que mapeariam para diferentes pools virtuais. Usando o `parameters.selector` campo, cada StorageClass chama quais pools virtuais podem ser usados para hospedar um volume.
+É possível projetar pools virtuais para emular classes de serviço. Para criar diferentes classes de serviço com Azure NetApp Files, configure o backend com vários rótulos que representam diferentes níveis de desempenho. Defina o `servicelevel` aspecto para o nível de desempenho apropriado e adicione quaisquer outros aspectos necessários a cada rótulo. Em seguida, crie StorageClasses do Kubernetes que mapeiem para os pools virtuais. Use o `parameters.selector` campo para especificar quais pools virtuais podem hospedar um volume.
 
 
 

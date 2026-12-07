@@ -4,7 +4,7 @@ permalink: trident-reference/k8s-concepts.html
 keywords: kubernetes, clusters, master, compute, architecture 
 summary: Saiba mais sobre as partes do sistema Kubernetes. 
 ---
-= Conceitos do Kubernetes
+= Conceitos do Trident para Kubernetes
 :hardbreaks:
 :allow-uri-read: 
 :icons: font

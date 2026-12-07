@@ -1330,7 +1330,7 @@ IMPORTANT: O Kubernetes 1,27 agora é compatível com o Trident. Atualize o Trid
 .Trident
 * Adicionado suporte para volumes SMB com o Amazon FSX for NetApp ONTAP para o driver de armazenamento ONTAP-nas.
 * Adicionado suporte para permissões NTFS ao usar volumes SMB.
-* Adicionado suporte a pools de storage para volumes do GCP com nível de serviço CVS.
+* Adicionado suporte a pools de armazenamento para volumes do Google Cloud com diferentes níveis de serviço.
 * Adicionado suporte para uso opcional do flexgroupAggregateList ao criar FlexGroups com o driver de armazenamento ONTAP-nas-FlexGroup.
 * Desempenho aprimorado para o driver de storage econômico ONTAP nas ao gerenciar vários volumes FlexVol
 * Atualizações de dataLIF habilitadas para todos os drivers de storage nas do ONTAP.
@@ -1449,7 +1449,7 @@ O uso de configuração não multipathing ou o uso `find_multipaths: yes` de ou 
 [[removals]]
 === Remoções
 
-* O driver do AWS CVS (obsoleto desde 22,04) foi removido.
+* O driver de volume de nuvem AWS legado (descontinuado na versão 22.04) foi removido.
 * Kubernetes
 +
 ** Removido recurso SYS_ADMIN desnecessário dos pods de nós.
@@ -1577,7 +1577,7 @@ WARNING: A versão v21.10.0 tem um problema que pode colocar o controlador Tride
 [[fixes]]
 === Correções
 
-* Condição de corrida potencial fixa ao importar um volume em um back-end CVS do GCP, resultando em falha na importação.
+* Corrigida uma possível condição de corrida que poderia fazer a importação de volumes falhar em um backend de storage do Google Cloud.
 * Corrigido um problema que pode colocar o controlador Trident em um estado CrashLoopBackOff quando um nó é removido e depois adicionado de volta ao cluster do Kubernetes (problema 669 do GitHub).
 * Corrigido o problema em que os SVMs não eram mais descobertos se nenhum nome SVM foi especificado (problema 612 do GitHub).
 
@@ -1613,8 +1613,8 @@ WARNING: A versão v21.10.0 tem um problema que pode colocar o controlador Tride
 [[enhancements]]
 === Melhorias
 
-* Adicionado suporte à `unixPermissions` opção para volumes de performance do GCP-CVS.
-* Adicionado suporte para volumes CVS otimizados para escala no GCP na faixa de 600 GiB a 1 TIB.
+* Foi adicionado suporte para a `unixPermissions` opção em volumes de nível de serviço Performance no Google Cloud.
+* Adicionamos suporte para volumes otimizados para escalabilidade no Google Cloud, com tamanhos entre 600 GiB e 1 TiB.
 * Aprimoramentos relacionados ao Kubernetes:
 +
 ** Adicionado suporte para Kubernetes 1,22.

@@ -4,7 +4,7 @@ permalink: trident-docker/prereqs-docker.html
 keywords: deploy, Trident, docker, trident for docker, nfs, iscsi, protcol, nfs protocol, iscsi protocol, configure host, host config, nvme tcp, fc, nvme 
 summary: Você precisa instalar e configurar os pré-requisitos de protocolo necessários no seu host antes de implantar o Trident. 
 ---
-= Pré-requisitos para implantação
+= Pré-requisitos para implantar o Trident para Docker
 :hardbreaks:
 :allow-uri-read: 
 :icons: font

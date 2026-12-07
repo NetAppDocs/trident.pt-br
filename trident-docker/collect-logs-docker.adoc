@@ -4,7 +4,7 @@ permalink: trident-docker/collect-logs-docker.html
 keywords: deploy, Trident, trident for docker, docker, logs, binary, managed plugin 
 summary: Você pode coletar Registros para obter ajuda com a solução de problemas. O método que você usa para coletar os logs varia de acordo com a forma como você está executando o plugin Docker. 
 ---
-= Recolher registos
+= O Trident para Docker: coletar logs
 :hardbreaks:
 :allow-uri-read: 
 :icons: font
